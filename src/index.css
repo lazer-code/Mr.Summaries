@@ -2,7 +2,222 @@
 
 .katex {
   direction: ltr;
-  unicode-bidi: embed;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   Obsidian Plugins: Power Tables, RTL Support, Table Cell Markdown, Page Break
+   ========================================================================== */
+.obsidian-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.obsidian-table th,
+.obsidian-table td {
+  border: 1px solid rgba(63, 63, 70, 0.75);
+  padding: 0.55rem 0.85rem;
+  vertical-align: middle;
+  color: rgb(228, 228, 231);
+  background-color: rgba(24, 24, 27, 0.45);
+}
+
+.obsidian-table thead th {
+  font-weight: 700;
+  background-color: rgba(39, 39, 42, 0.85);
+  color: rgb(244, 244, 245);
+}
+
+/* Remove double outer border inside the rounded scroll wrapper */
+.obsidian-table thead tr:first-child th,
+.obsidian-table thead tr:first-child td {
+  border-top-width: 0;
+}
+.obsidian-table tbody tr:last-child td,
+.obsidian-table tbody tr:last-child th {
+  border-bottom-width: 0;
+}
+.obsidian-table tr th:first-child,
+.obsidian-table tr td:first-child {
+  border-inline-start-width: 0;
+}
+.obsidian-table tr th:last-child,
+.obsidian-table tr td:last-child {
+  border-inline-end-width: 0;
+}
+
+/* Crisp subtle border on Power Tables filled cells (e.g. #BFDDF8 headers) */
+.obsidian-table th[data-ptb-bg="true"],
+.obsidian-table td[data-ptb-bg="true"] {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Respect explicit Power Tables text color on all nested elements */
+.obsidian-table th[data-ptb-color="true"] strong,
+.obsidian-table td[data-ptb-color="true"] strong,
+.obsidian-table th[data-ptb-color="true"] em,
+.obsidian-table td[data-ptb-color="true"] em,
+.obsidian-table th[data-ptb-color="true"] h1,
+.obsidian-table td[data-ptb-color="true"] h1,
+.obsidian-table th[data-ptb-color="true"] h2,
+.obsidian-table td[data-ptb-color="true"] h2,
+.obsidian-table th[data-ptb-color="true"] h3,
+.obsidian-table td[data-ptb-color="true"] h3,
+.obsidian-table th[data-ptb-color="true"] h4,
+.obsidian-table td[data-ptb-color="true"] h4,
+.obsidian-table th[data-ptb-color="true"] h5,
+.obsidian-table td[data-ptb-color="true"] h5,
+.obsidian-table th[data-ptb-color="true"] h6,
+.obsidian-table td[data-ptb-color="true"] h6,
+.obsidian-table th[data-ptb-color="true"] li,
+.obsidian-table td[data-ptb-color="true"] li,
+.obsidian-table th[data-ptb-color="true"] p,
+.obsidian-table td[data-ptb-color="true"] p,
+.obsidian-table th[data-ptb-color="true"] .katex,
+.obsidian-table td[data-ptb-color="true"] .katex {
+  color: inherit;
+}
+
+.obsidian-table strong {
+  font-weight: 700;
+}
+
+.obsidian-table a {
+  color: rgb(96, 165, 250);
+  text-decoration: none;
+}
+.obsidian-table a:hover {
+  text-decoration: underline;
+}
+
+.obsidian-table code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background-color: rgba(236, 72, 153, 0.16);
+  color: rgb(244, 114, 182);
+}
+
+.obsidian-table mark {
+  color: #000 !important;
+  border-radius: 0.2rem;
+  padding: 0 0.15em;
+}
+
+/* Default alignment follows table direction (explicit inline text-align overrides) */
+.obsidian-table[dir="rtl"] th,
+.obsidian-table[dir="rtl"] td {
+  text-align: right;
+}
+.obsidian-table[dir="ltr"] th,
+.obsidian-table[dir="ltr"] td {
+  text-align: left;
+}
+
+/* Subtle inline fallback when multiple ptb spans coexist in one cell */
+.obsidian-table span.ptb {
+  padding: 0.08em 0.3em;
+  border-radius: 0.25rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Table Cell Markdown (block-level Markdown inside cells) */
+.obsidian-table td.tcm-cell,
+.obsidian-table th.tcm-cell {
+  vertical-align: top;
+}
+
+.obsidian-table .tcm-cell > *:first-child {
+  margin-top: 0;
+}
+.obsidian-table .tcm-cell > *:last-child {
+  margin-bottom: 0;
+}
+
+.obsidian-table .tcm-cell p {
+  margin: 0.35rem 0;
+}
+
+.obsidian-table .tcm-cell h1,
+.obsidian-table .tcm-cell h2,
+.obsidian-table .tcm-cell h3,
+.obsidian-table .tcm-cell h4,
+.obsidian-table .tcm-cell h5,
+.obsidian-table .tcm-cell h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0.45rem 0 0.25rem;
+}
+.obsidian-table .tcm-cell h1 { font-size: 1.25em; }
+.obsidian-table .tcm-cell h2 { font-size: 1.15em; }
+.obsidian-table .tcm-cell h3 { font-size: 1.05em; }
+.obsidian-table .tcm-cell h4,
+.obsidian-table .tcm-cell h5,
+.obsidian-table .tcm-cell h6 { font-size: 0.98em; }
+
+.obsidian-table .tcm-cell ul {
+  list-style-type: disc;
+  padding-inline-start: 1.35rem;
+  margin: 0.3rem 0;
+}
+
+.obsidian-table .tcm-cell ol {
+  list-style-type: decimal;
+  padding-inline-start: 1.35rem;
+  margin: 0.3rem 0;
+}
+
+.obsidian-table .tcm-cell li {
+  margin: 0.15rem 0;
+}
+
+.obsidian-table .tcm-cell blockquote {
+  border-inline-start: 3px solid rgb(6, 182, 212);
+  background-color: rgba(8, 145, 178, 0.12);
+  padding: 0.3rem 0.65rem;
+  margin: 0.35rem 0;
+  border-start-end-radius: 0.35rem;
+  border-end-end-radius: 0.35rem;
+}
+
+.obsidian-table .tcm-cell hr {
+  border: 0;
+  border-top: 1px solid rgba(113, 113, 122, 0.5);
+  margin: 0.5rem 0;
+}
+
+.obsidian-table .tcm-pre {
+  direction: ltr;
+  text-align: left;
+  background-color: rgb(24, 24, 27);
+  border: 1px solid rgb(63, 63, 70);
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  margin: 0.35rem 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: rgb(228, 228, 231);
+}
+
+/* PDF break page plugin compatibility */
+.page-break {
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
 }
 
 /* Prevent RTL text direction from corrupting SVG diagram labels.

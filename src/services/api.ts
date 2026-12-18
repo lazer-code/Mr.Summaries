@@ -17,6 +17,10 @@ const COLLECTIONS = {
     enrollments: 'enrollments',
 };
 const BUCKET_ID = 'summaries-bk';
+let examplesCollectionMissing = false;
+
+const isCollectionNotFound = (error: any) =>
+  error?.type === 'collection_not_found' || error?.code === 404;
 
 export const api = {
   // Generic CRUD methods
@@ -90,8 +94,19 @@ export const api = {
   },
 
   async getExamples(courseId: string) {
+    if (examplesCollectionMissing) {
+      return { total: 0, documents: [] };
+    }
     const queries = [Query.equal('courses', courseId)];
-    return await this.getDocuments(COLLECTIONS.examples, queries);
+    try {
+      return await this.getDocuments(COLLECTIONS.examples, queries);
+    } catch (error: any) {
+      if (isCollectionNotFound(error)) {
+        examplesCollectionMissing = true;
+        return { total: 0, documents: [] };
+      }
+      throw error;
+    }
   },
 
   async getLecture(id: string) {
@@ -151,6 +166,7 @@ export const api = {
   },
 
   async createExample(id: string, data: any) {
+    examplesCollectionMissing = false;
     return await this.createDocument(COLLECTIONS.examples, id, data);
   },
 

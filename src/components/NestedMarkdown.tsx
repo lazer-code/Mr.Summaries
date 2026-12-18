@@ -8,6 +8,8 @@ import rehypeRaw from 'rehype-raw';
 import { motion } from 'motion/react';
 import 'katex/dist/katex.min.css';
 import remarkMergeSvg from './remarkMergeSvg';
+import { preprocessObsidianTables, remarkRestoreMathPipes } from './obsidianTablePreprocess';
+import rehypeObsidianTables from './rehypeObsidianTables';
 
 interface SectionNode {
   id: string;
@@ -296,10 +298,10 @@ const MarkdownImage = ({ src, alt, ...props }: any) => {
 
 const markdownComponents = {
   img: MarkdownImage,
-  table({ children, ...props }: any) {
+  table({ children, className, ...props }: any) {
     return (
-      <div className="w-full overflow-x-auto my-4 rounded-xl border border-zinc-800 -webkit-overflow-scrolling-touch">
-        <table className="min-w-full divide-y divide-zinc-800" {...props}>
+      <div className="not-prose w-full overflow-x-auto my-5 rounded-lg border border-zinc-700/70 custom-scrollbar">
+        <table className={`obsidian-table ${className || ''}`.trim()} {...props}>
           {children}
         </table>
       </div>
@@ -378,10 +380,11 @@ const SectionRenderer = React.memo(({ node, index }: { node: SectionNode, index:
     >
       <div className={proseClasses}>
         <ReactMarkdown 
-          remarkPlugins={[remarkGfm, remarkMath, remarkBreaks, remarkMark, remarkMergeSvg]} 
+          remarkPlugins={[remarkGfm, remarkMath, remarkRestoreMathPipes, remarkBreaks, remarkMark, remarkMergeSvg]} 
           rehypePlugins={[
             rehypeRaw,
-            [rehypeKatex, { strict: false }]
+            [rehypeKatex, { strict: false }],
+            rehypeObsidianTables,
           ]}
           remarkRehypeOptions={{ handlers: { mark: markHandler } as Record<string, unknown> }}
           components={markdownComponents}
@@ -403,7 +406,8 @@ const SectionRenderer = React.memo(({ node, index }: { node: SectionNode, index:
 });
 
 export const NestedMarkdown = React.memo(({ content, rightAlign = false, onTOCChange }: { content: string, rightAlign?: boolean, onTOCChange?: (toc: { id: string, title: string, level: number }[]) => void }) => {
-  const rootNodes = useMemo(() => parseSections(content), [content]);
+  const preprocessedContent = useMemo(() => preprocessObsidianTables(content || ''), [content]);
+  const rootNodes = useMemo(() => parseSections(preprocessedContent), [preprocessedContent]);
   
   useEffect(() => {
     if (onTOCChange) {
